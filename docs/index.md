@@ -1,6 +1,6 @@
 ---
 layout: doc
-title: pwn Handbook
+title: Handbook
 ---
 
 # <span class="pwn-logo"><span class="pwn-word">pwn</span><span class="pwn-dot">.</span><span class="pwn-college">college</span></span> Handbook
