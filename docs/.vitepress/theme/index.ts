@@ -1,5 +1,7 @@
+import { h } from 'vue'
 import DefaultTheme from 'vitepress/theme'
 import type { Theme } from 'vitepress'
+import BrandTitle from './BrandTitle.vue'
 import './custom.css'
 
 let filterListenerAttached = false
@@ -28,6 +30,11 @@ function setupTableFiltering() {
 
 export default {
   extends: DefaultTheme,
+  Layout() {
+    return h(DefaultTheme.Layout, null, {
+      'nav-bar-title-before': () => h(BrandTitle),
+    })
+  },
   enhanceApp() {
     setupTableFiltering()
   },

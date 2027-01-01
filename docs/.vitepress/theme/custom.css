@@ -129,7 +129,7 @@
 /* ---------- Dojo Hub Cards ---------- */
 .dojo-hero-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 16px;
   margin: 20px 0 28px;
 }
@@ -514,6 +514,65 @@
   max-width: 1152px;
   margin: 0 auto;
   padding: 12px 24px 56px;
+}
+
+/* ---------- pwn.college Styled Brand Title ---------- */
+.pwn-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.pwn-logo {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.pwn-word {
+  color: #1f2328;
+}
+
+.dark .pwn-word {
+  color: #ffffff;
+}
+
+.pwn-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5c518;
+  color: #111827;
+  padding: 0.04em 0.14em;
+  margin: 0 0.08em;
+  border-radius: 2px;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.pwn-college {
+  color: #1a7f37;
+}
+
+.dark .pwn-college {
+  color: #3fb950;
+}
+
+.pwn-suffix {
+  color: var(--text);
+}
+
+.VPNavBarTitle .pwn-brand {
+  font-size: 1rem;
+}
+
+.vp-doc h1 .pwn-logo {
+  font-size: 0.96em;
 }
 
 /* ---------- Responsive ---------- */

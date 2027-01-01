@@ -1,9 +1,9 @@
 import { defineConfig } from 'vitepress'
 
 export default defineConfig({
-  title: 'pwn.college Dojos',
-  description:
-    'Beginner-friendly, permanent reference handbook for Introduction, Linux Luminarium, and Computing 101.',
+  title: 'pwn.college Handbook',
+  titleTemplate: ':title',
+  description: 'Study notes and reference sheets for pwn.college dojos.',
 
   // Matches GitHub Pages repo URL: https://ym496.github.io/pwn-handbook/
   // If you rename your repository later, update this to match.
@@ -13,22 +13,20 @@ export default defineConfig({
   lastUpdated: true,
 
   head: [
-    ['meta', { name: 'theme-color', content: '#58a6ff' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/pwn-handbook/favicon.svg' }],
+    ['meta', { name: 'theme-color', content: '#f5c518' }],
   ],
 
   themeConfig: {
-    siteTitle: 'pwn.college Dojos',
+    siteTitle: false,
 
     nav: [
       { text: 'Home', link: '/' },
-      {
-        text: 'Dojos',
-        items: [
-          { text: 'Introduction', link: '/assembly-lectures/', activeMatch: '/assembly-lectures/' },
-          { text: 'Linux Luminarium', link: '/linux-luminarium/', activeMatch: '/linux-luminarium/' },
-          { text: 'Computing 101', link: '/computing-101/', activeMatch: '/computing-101/' },
-        ],
-      },
+      { text: 'Dojos', link: '/dojos/', activeMatch: '/dojos/' },
+    ],
+
+    socialLinks: [
+      { icon: 'github', link: 'https://github.com/ym496/pwn-handbook' },
     ],
 
     sidebar: {
@@ -140,11 +138,6 @@ export default defineConfig({
     docFooter: {
       prev: 'Previous',
       next: 'Next',
-    },
-
-    footer: {
-      message: 'Built with VitePress for pwn.college study & quick reference.',
-      copyright: 'ym496 · Cybersecurity Notes',
     },
   },
 })
