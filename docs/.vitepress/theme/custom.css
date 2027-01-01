@@ -1,0 +1,532 @@
+/* Custom styles bridging original handbook components onto VitePress tokens */
+
+:root {
+  /* Compatibility aliases for inline SVGs & handbook components */
+  --bg: var(--vp-c-bg);
+  --bg-elev: var(--vp-c-bg-soft);
+  --bg-code: var(--vp-code-block-bg);
+  --border: var(--vp-c-divider);
+  --border-strong: var(--vp-c-border);
+
+  --text: var(--vp-c-text-1);
+  --text-secondary: var(--vp-c-text-2);
+  --text-muted: var(--vp-c-text-3);
+
+  --accent: #0969da;
+  --accent-soft: rgba(9, 105, 218, 0.1);
+  --green: #1a7f37;
+  --green-soft: rgba(26, 127, 55, 0.1);
+  --amber: #9a6700;
+  --amber-soft: rgba(154, 103, 0, 0.1);
+  --red: #cf222e;
+  --red-soft: rgba(207, 34, 46, 0.1);
+  --purple: #8250df;
+  --purple-soft: rgba(130, 80, 223, 0.1);
+
+  --font-sans: var(--vp-font-family-base);
+  --font-mono: var(--vp-font-family-mono);
+
+  --vp-c-brand-1: #0969da;
+  --vp-c-brand-2: #218bff;
+  --vp-c-brand-3: #0550ae;
+  --vp-c-brand-soft: rgba(9, 105, 218, 0.12);
+}
+
+.dark {
+  --accent: #58a6ff;
+  --accent-soft: rgba(88, 166, 255, 0.12);
+  --green: #3fb950;
+  --green-soft: rgba(63, 185, 80, 0.12);
+  --amber: #d29922;
+  --amber-soft: rgba(210, 153, 34, 0.12);
+  --red: #f85149;
+  --red-soft: rgba(248, 81, 73, 0.12);
+  --purple: #bc8cff;
+  --purple-soft: rgba(188, 140, 255, 0.12);
+
+  --vp-c-brand-1: #58a6ff;
+  --vp-c-brand-2: #79c0ff;
+  --vp-c-brand-3: #388bfd;
+  --vp-c-brand-soft: rgba(88, 166, 255, 0.14);
+}
+
+/* ---------- Eyebrow / Tags / Page Meta ---------- */
+.doc-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent);
+  margin-bottom: 8px;
+  letter-spacing: 0.01em;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+  vertical-align: middle;
+}
+
+.vp-doc h2 .tag {
+  margin-left: 8px;
+}
+
+.tag-done {
+  background: var(--green-soft);
+  color: var(--green);
+  border-color: color-mix(in srgb, var(--green) 28%, transparent);
+}
+
+.tag-wip {
+  background: var(--amber-soft);
+  color: var(--amber);
+  border-color: color-mix(in srgb, var(--amber) 28%, transparent);
+}
+
+.tag-next {
+  background: var(--purple-soft);
+  color: var(--purple);
+  border-color: color-mix(in srgb, var(--purple) 28%, transparent);
+}
+
+.tag-info {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+.vp-doc .lead {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin: 10px 0 18px;
+}
+
+.page-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  padding: 12px 0 18px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.page-meta strong {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+/* ---------- Dojo Hub Cards ---------- */
+.dojo-hero-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 20px 0 28px;
+}
+
+.dojo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-elev);
+  color: var(--text) !important;
+  text-decoration: none !important;
+  transition: border-color 0.16s ease, transform 0.14s ease;
+}
+
+.dojo-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.dojo-card.ll:hover {
+  border-color: var(--green);
+}
+
+.dojo-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.dojo-card-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.dojo-card-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  flex: 1;
+}
+
+.dojo-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* ---------- Belt Roadmap ---------- */
+.belt-list {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-elev);
+  overflow: hidden;
+  margin: 16px 0 24px;
+}
+
+.belt-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.belt-row:last-child {
+  border-bottom: none;
+}
+
+.belt-swatch {
+  width: 20px;
+  height: 11px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  margin-top: 6px;
+  border: 1px solid var(--border-strong);
+}
+
+.belt-body {
+  flex: 1;
+  color: var(--text-secondary);
+}
+
+.belt-body strong {
+  color: var(--text);
+}
+
+/* ---------- Module Cards Grid ---------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0 26px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 15px 17px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-elev);
+  color: var(--text) !important;
+  text-decoration: none !important;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+
+.card:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.card-num {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.card-title {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.card-desc {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.card.is-skipped {
+  opacity: 0.72;
+  border-style: dashed;
+}
+
+/* ---------- Progress Box ---------- */
+.progress-box {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 15px 18px;
+  background: var(--bg-elev);
+  margin: 18px 0 24px;
+}
+
+.progress-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.86rem;
+  margin-bottom: 8px;
+}
+
+.progress-track {
+  height: 7px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--green));
+}
+
+.progress-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Two-Column Split & Checkpoint Banner ---------- */
+.split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0 18px;
+}
+
+.split > div {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  background: var(--bg-elev);
+}
+
+.split h4 {
+  margin-top: 0 !important;
+  color: var(--text);
+}
+
+.checkpoint-banner {
+  margin: 34px 0 18px;
+  padding: 14px 18px;
+  border: 1px dashed color-mix(in srgb, var(--amber) 55%, var(--border-strong));
+  border-radius: 8px;
+  background: var(--amber-soft);
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.checkpoint-banner strong {
+  color: var(--amber);
+}
+
+/* ---------- Tables ---------- */
+.table-wrap {
+  overflow-x: auto;
+  margin: 16px 0 22px;
+}
+
+.vp-doc .table-wrap table {
+  display: table;
+  width: 100%;
+  margin: 0;
+}
+
+.vp-doc td code {
+  white-space: nowrap;
+}
+
+/* ---------- Diagrams & Slide Figures ---------- */
+.diagram {
+  margin: 18px 0 24px;
+  padding: 18px;
+  background: var(--bg-code);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.diagram svg {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
+}
+
+.diagram-caption {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.slide-figure {
+  margin: 18px 0 22px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-code);
+  overflow: hidden;
+}
+
+.slide-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 !important;
+}
+
+.slide-figure figcaption {
+  padding: 8px 14px;
+  background: var(--bg-elev);
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Register Slicing Diagram ---------- */
+.reg-box {
+  margin: 18px 0 22px;
+  padding: 14px 16px;
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  background: var(--bg-code);
+  font-family: var(--font-mono);
+  overflow-x: auto;
+}
+
+.reg-header {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.byte-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(56px, 1fr));
+  gap: 6px;
+  text-align: center;
+}
+
+.byte-cell {
+  padding: 8px 4px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elev);
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.byte-cell.slice-eax {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.byte-cell.slice-ah {
+  border-color: var(--amber);
+  background: var(--amber-soft);
+}
+
+.byte-cell.slice-al {
+  border-color: var(--green);
+  background: var(--green-soft);
+}
+
+.byte-label {
+  margin-top: 3px;
+  font-size: 0.68rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+/* ---------- Filter Input on Reference Pages ---------- */
+.filter-bar {
+  display: flex;
+  gap: 10px;
+  margin: 14px 0 18px;
+}
+
+.filter-input {
+  flex: 1;
+  background: var(--bg-elev);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 9px 12px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.filter-input:focus {
+  border-color: var(--accent);
+}
+
+/* ---------- Home Belt Container ---------- */
+.home-extra {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 12px 24px 56px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .dojo-hero-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .dojo-hero-grid,
+  .card-grid,
+  .split {
+    grid-template-columns: 1fr;
+  }
+}
